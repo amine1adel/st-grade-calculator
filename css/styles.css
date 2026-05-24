@@ -1,0 +1,563 @@
+﻿:root {
+    --bg: #f4f2ef;
+    --surface: #fff;
+    --text: #1c1917;
+    --muted: #57534e;
+    --border: #d6d3d1;
+    --accent: #1e3a5f;
+    --accent-hover: #152a45;
+    --row-alt: #fafaf9;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.site-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.875rem max(1rem, env(safe-area-inset-right)) 0.875rem max(1rem, env(safe-area-inset-left));
+    padding-top: max(0.875rem, env(safe-area-inset-top));
+}
+
+.site-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.breadcrumb {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.breadcrumb li::after {
+    content: '/';
+    margin-left: 0.35rem;
+    opacity: 0.5;
+}
+
+.breadcrumb li:last-child::after {
+    content: none;
+}
+
+.breadcrumb li.active {
+    color: #fff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.75rem max(1rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.page-heading {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.375rem);
+    font-weight: 600;
+}
+
+.page-desc {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.choice-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    max-width: 520px;
+}
+
+.choice-list.wide {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    border: none;
+    background: transparent;
+    gap: 0;
+}
+
+.choice-list.wide > li {
+    border: 1px solid var(--border);
+    margin: 0 0 -1px -1px;
+    background: var(--surface);
+}
+
+.choice-item {
+    display: block;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.choice-item:last-child {
+    border-bottom: none;
+}
+
+.choice-item:hover,
+.choice-item:focus-visible {
+    background: var(--row-alt);
+    outline: none;
+}
+
+.choice-item:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.choice-label {
+    display: block;
+    font-weight: 500;
+}
+
+.choice-meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+.choice-meta[dir="rtl"] {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.semester-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 100%;
+}
+
+.semester-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 7rem);
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.semester-btn:hover,
+.semester-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    padding: 0.25rem 0;
+    min-height: 2.75rem;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.back-btn:hover {
+    color: var(--accent-hover);
+}
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(240px, 100%);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.grades-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    max-width: 100%;
+}
+
+.grades-table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.grades-table th,
+.grades-table td {
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.grades-table th {
+    background: #ebe8e4;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.grades-table th.num,
+.grades-table td.num {
+    text-align: center;
+    width: 4.5rem;
+}
+
+.grades-table tbody tr:nth-child(even) {
+    background: var(--row-alt);
+}
+
+.grades-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.module-name {
+    min-width: 12rem;
+    max-width: 22rem;
+}
+
+.input-field {
+    width: 100%;
+    max-width: 4.5rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.25rem;
+    border: 1px solid var(--border);
+    font: inherit;
+    font-size: max(1rem, 0.875rem);
+    text-align: center;
+    background: #fff;
+}
+
+.input-field:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
+}
+
+.empty-cell {
+    text-align: center;
+    color: #a8a29e;
+}
+
+.grade-display {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.cell-value {
+    display: inline-block;
+    min-width: 3.5rem;
+    text-align: center;
+}
+
+.results-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1rem;
+}
+
+.results-panel h2 {
+    margin: 0 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-label {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.status {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: var(--row-alt);
+    margin-bottom: 1rem;
+}
+
+.status-pass {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.status-warning {
+    border-color: #fcd34d;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.status-fail {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.btn {
+    padding: 0.625rem 0.875rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--border);
+    font: inherit;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    background: var(--surface);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-secondary:hover {
+    background: var(--row-alt);
+}
+
+@media (max-width: 860px) {
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .results-panel {
+        order: -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding-top: 1.25rem;
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .choice-list {
+        max-width: none;
+    }
+
+    .choice-list.wide {
+        grid-template-columns: 1fr;
+    }
+
+    .choice-item {
+        padding: 1rem;
+        min-height: 3rem;
+    }
+
+    .semester-btn {
+        flex: 1 1 calc(50% - 0.25rem);
+    }
+
+    .grades-wrap {
+        overflow: visible;
+        border: none;
+        background: transparent;
+    }
+
+    .grades-table {
+        min-width: 0;
+    }
+
+    .grades-table thead {
+        display: none;
+    }
+
+    .grades-table tbody tr {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        margin-bottom: 0.75rem;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .grades-table tbody tr:nth-child(even) {
+        background: var(--surface);
+    }
+
+    .grades-table th.num,
+    .grades-table td.num {
+        width: 100%;
+        text-align: left;
+    }
+
+    .grades-table td {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .grades-table td:last-child {
+        border-bottom: none;
+    }
+
+    .grades-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--muted);
+        font-size: 0.8125rem;
+    }
+
+    .grades-table td .input-field,
+    .grades-table td .cell-value,
+    .grades-table td .grade-display {
+        justify-self: end;
+        width: 100%;
+        max-width: 6rem;
+    }
+
+    .grades-table td .input-field {
+        min-height: 2.75rem;
+        padding: 0.5rem;
+        font-size: 1rem;
+        border-radius: 4px;
+    }
+
+    .grades-table td.module-cell {
+        display: block;
+        background: #ebe8e4;
+        padding: 0.875rem 1rem;
+    }
+
+    .grades-table td.module-cell::before {
+        content: none;
+    }
+
+    .module-name {
+        min-width: 0;
+        max-width: none;
+        line-height: 1.4;
+        font-weight: 500;
+    }
+
+    .input-field {
+        max-width: 6rem;
+    }
+
+    .actions {
+        flex-direction: row;
+    }
+
+    .actions .btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    .semester-btn {
+        flex: 1 1 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+    </style>
