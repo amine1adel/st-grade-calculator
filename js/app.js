@@ -282,7 +282,9 @@ const automatiqueModules = {
         { name: 'Mesures électriques et électroniques', coef: 2, td: false, tp: true, cc: 40, exam: 60 },
         { name: 'TP Systèmes asservis linéaires et continus', coef: 1, td: false, tp: true, cc: 100, exam: 0 },
         { name: 'TP Logique combinatoire et séquentielle', coef: 1, td: false, tp: true, cc: 100, exam: 0 },
+        { name: 'Sécurité électrique', coef: 1, td: false, tp: false, cc: 0, exam: 100 },
         { name: 'Techniques d\'information et de communication', coef: 2, td: true, tp: false, cc: 40, exam: 60 }
+        
     ],
     'S5': [
         { name: 'Commande des systèmes linéaires', coef: 2, td: true, tp: false, cc: 40, exam: 60 },
