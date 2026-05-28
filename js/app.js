@@ -38,7 +38,7 @@ const firstYearModules = {
         { name: 'TP Electricité et magnétisme', coef: 1, td: false, tp: true, cc: 100, exam: 0 },
         { name: 'TP Thermodynamique', coef: 1, td: false, tp: true, cc: 100, exam: 0 },
         { name: 'Initiation à la programmation', coef: 2, td: false, tp: true, cc: 40, exam: 60 },
-        { name: 'Logiciels libres - open sources', coef: 2, td: true, tp: false, cc: 40, exam: 60 }
+        { name: 'Logiciels libres - open sources', coef: 2, td: false, tp: false, cc: 40, exam: 60 }
     ]
 };
 
